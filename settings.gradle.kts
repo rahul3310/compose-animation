@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Compose Animations"
 include(":app")
+include(":animations")
