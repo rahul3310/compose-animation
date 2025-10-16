@@ -1,4 +1,4 @@
-package com.compose.animations.ui.theme
+package com.compose.animations.theme
 
 import androidx.compose.ui.graphics.Color
 

@@ -1,4 +1,4 @@
-package com.compose.animations.ui.theme
+package com.compose.animations.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
