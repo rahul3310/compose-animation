@@ -7,6 +7,6 @@ sealed class Screen {
     data object CrossFade : Screen()
     data object AnimationVisibility : Screen()
     data object AnimationAlpha : Screen()
-    data object FAdeSlideManual : Screen()
+    data object FadeSlideManual : Screen()
     data object SequentialAnimation : Screen()
 }
