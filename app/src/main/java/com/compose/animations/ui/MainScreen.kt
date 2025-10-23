@@ -24,8 +24,6 @@ import com.compose.animations.navigation.Screen
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MainScreen(backStack: SnapshotStateList<Screen>) {
-
-
     Scaffold(
         topBar = {
             TopAppBar(
@@ -79,6 +77,16 @@ fun MainScreen(backStack: SnapshotStateList<Screen>) {
             item {
                 ListItem(title = "Animate Sequence") {
                     backStack.add(Screen.SequentialAnimation)
+                }
+            }
+            item {
+                ListItem(title = "Animate As Float") {
+                    backStack.add(Screen.AnimateAsFloat)
+                }
+            }
+            item {
+                ListItem(title = "Multi State Animation") {
+                    backStack.add(Screen.MultipleStateAnimation)
                 }
             }
 

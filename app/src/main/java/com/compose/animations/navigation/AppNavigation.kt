@@ -13,11 +13,16 @@ import com.compose.animations.animationVisibiliy.AnimationVisibilityScreen
 import com.compose.animations.animationVisibiliy.FadeSlideManual
 import com.compose.animations.sequential.SequentialAnimationScreen
 import com.compose.animations.ui.MainScreen
+import com.compose.animations.valueBasedAnimation.AnimateAsFloatState
+import com.compose.animations.valueBasedAnimation.MultipleStateAnimation
 
 @Composable
 fun AppNavigation() {
     val backStack = remember { mutableStateListOf<Screen>(Screen.MainScreen) }
 
+    val backPress: () -> Unit = {
+        backStack.removeLastOrNull()
+    }
     NavDisplay(
         backStack = backStack,
         onBack = { if (backStack.size > 1) backStack.removeLast() },
@@ -28,31 +33,38 @@ fun AppNavigation() {
                 }
 
                 Screen.AnimationVisibility -> NavEntry(key) {
-                    AnimationVisibilityScreen()
+                    AnimationVisibilityScreen(onBackPress = backPress)
                 }
 
                 Screen.AnimateColors -> NavEntry(key) {
-                    AnimateBackgroundColor()
+                    AnimateBackgroundColor(onBackPress = backPress)
                 }
 
                 Screen.AnimationAlpha -> NavEntry(key) {
-                    AnimationAlphaVisibility()
+                    AnimationAlphaVisibility(onBackPress = backPress)
                 }
 
                 Screen.FadeSlideManual -> NavEntry(key) {
-                    FadeSlideManual()
+                    FadeSlideManual(onBackPress = backPress)
                 }
 
                 Screen.SequentialAnimation -> NavEntry(key) {
-                    SequentialAnimationScreen()
+                    SequentialAnimationScreen(onBackPress = backPress)
                 }
 
                 Screen.AnimateContent -> NavEntry(key) {
-                    AnimateContentScreen()
+                    AnimateContentScreen(onBackPress = backPress)
                 }
 
                 Screen.CrossFade -> NavEntry(key) {
-                    CrossfadeExample()
+                    CrossfadeExample(onBackPress = backPress)
+                }
+
+                Screen.AnimateAsFloat -> NavEntry(key) {
+                    AnimateAsFloatState(onBackPress = backPress)
+                }
+                Screen.MultipleStateAnimation -> NavEntry(key) {
+                    MultipleStateAnimation(onBackPress = backPress)
                 }
             }
         }

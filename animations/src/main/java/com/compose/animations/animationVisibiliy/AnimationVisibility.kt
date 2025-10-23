@@ -26,80 +26,88 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.compose.animations.ComposeScaffold
 
 /**Use [AnimatedVisibility] to hide or show a Composable.
  * Children inside [AnimatedVisibility] can use [Modifier].animateEnterExit()]
  * for their own enter or exit transition.*/
-@Preview(showSystemUi = true, showBackground = true)
 @Composable
-fun AnimationVisibilityScreen() {
+fun AnimationVisibilityScreen(
+    onBackPress: () -> Unit
+) {
 
     var isBox1Visible by remember { mutableStateOf(true) }
     var isBox2Visible by remember { mutableStateOf(true) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+    ComposeScaffold(
+        title = "Animate Visibility",
+        onBackPress = onBackPress
     ) {
-        AnimatedVisibility(
-            visible = isBox1Visible,
-            modifier = Modifier.clip(RoundedCornerShape(16.dp)),
-            enter = expandVertically(
-                animationSpec = tween(
-                    durationMillis = 400,
-                    easing = LinearEasing
-                )
-            ),
-            exit = shrinkVertically(
-                shrinkTowards = Alignment.Bottom,
-                animationSpec = tween(
-                    durationMillis = 400,
-                    easing = LinearEasing
-                )
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(it),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            BoxContainer(
-                modifier = Modifier
-                    .background(MaterialTheme.colorScheme.primary)
-                    .clickable {
-                        isBox2Visible = !isBox2Visible
-                    },
-                text = "Box 1"
-            )
-        }
-
-        AnimatedVisibility(
-            visible = isBox2Visible,
-            modifier = Modifier.clip(RoundedCornerShape(16.dp)),
-            enter = expandVertically(
-                expandFrom = Alignment.CenterVertically,
-                animationSpec = tween(
-                    durationMillis = 300,
-                    delayMillis = 100,
-                    easing = LinearEasing
+            AnimatedVisibility(
+                visible = isBox1Visible,
+                modifier = Modifier.clip(RoundedCornerShape(16.dp)),
+                enter = expandVertically(
+                    animationSpec = tween(
+                        durationMillis = 400,
+                        easing = LinearEasing
+                    )
+                ),
+                exit = shrinkVertically(
+                    shrinkTowards = Alignment.Bottom,
+                    animationSpec = tween(
+                        durationMillis = 400,
+                        easing = LinearEasing
+                    )
                 )
-            ),
-            exit = shrinkVertically(
-                shrinkTowards = Alignment.Bottom,
-                animationSpec = tween(
-                    durationMillis = 400,
-                    easing = LinearEasing
+            ) {
+                BoxContainer(
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.primary)
+                        .clickable {
+                            isBox2Visible = !isBox2Visible
+                        },
+                    text = "Box 1"
                 )
-            )
+            }
 
-        ) {
-            BoxContainer(
-                modifier = Modifier
-                    .background(MaterialTheme.colorScheme.secondary)
-                    .clickable {
-                        isBox1Visible = !isBox1Visible
-                    },
-                text = "Box 2"
-            )
+            AnimatedVisibility(
+                visible = isBox2Visible,
+                modifier = Modifier.clip(RoundedCornerShape(16.dp)),
+                enter = expandVertically(
+                    expandFrom = Alignment.CenterVertically,
+                    animationSpec = tween(
+                        durationMillis = 300,
+                        delayMillis = 100,
+                        easing = LinearEasing
+                    )
+                ),
+                exit = shrinkVertically(
+                    shrinkTowards = Alignment.Bottom,
+                    animationSpec = tween(
+                        durationMillis = 400,
+                        easing = LinearEasing
+                    )
+                )
+
+            ) {
+                BoxContainer(
+                    modifier = Modifier
+                        .background(MaterialTheme.colorScheme.secondary)
+                        .clickable {
+                            isBox1Visible = !isBox1Visible
+                        },
+                    text = "Box 2"
+                )
+            }
         }
     }
+
 
 }
 

@@ -25,41 +25,48 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.compose.animations.ComposeScaffold
 
 @Composable
-fun CrossfadeExample() {
+fun CrossfadeExample(
+    onBackPress: () -> Unit
+) {
     var currentPage by remember { mutableStateOf("A") }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+    ComposeScaffold(
+        title = "Cross Fade Animation",
+        onBackPress = onBackPress
     ) {
-        // Toggle button to change page
-        Button(
-            onClick = {
-                currentPage = if (currentPage == "A") "B" else "A"
-            }
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(it),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text("Switch Page")
-        }
+            // Toggle button to change page
+            Button(
+                onClick = {
+                    currentPage = if (currentPage == "A") "B" else "A"
+                }
+            ) {
+                Text("Switch Page")
+            }
 
-        Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(24.dp))
 
-        // Animate between Page A and Page B
-        Crossfade(
-            targetState = currentPage,
-            animationSpec = tween(
-                durationMillis = 600,
-                easing = LinearOutSlowInEasing
-            ),
-            label = "cross fade"
-        ) { screen ->
-            when (screen) {
-                "A" -> PageA()
-                "B" -> PageB()
+            // Animate between Page A and Page B
+            Crossfade(
+                targetState = currentPage,
+                animationSpec = tween(
+                    durationMillis = 600,
+                    easing = LinearOutSlowInEasing
+                ),
+                label = "cross fade"
+            ) { screen ->
+                when (screen) {
+                    "A" -> PageA()
+                    "B" -> PageB()
+                }
             }
         }
     }

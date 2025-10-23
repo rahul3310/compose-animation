@@ -19,9 +19,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
+import com.compose.animations.ComposeScaffold
 
 @Composable
-fun AnimationAlphaVisibility() {
+fun AnimationAlphaVisibility(
+    onBackPress: () -> Unit
+) {
     var isBox1Visible by remember { mutableStateOf(true) }
     var isBox2Visible by remember { mutableStateOf(true) }
 
@@ -39,32 +42,38 @@ fun AnimationAlphaVisibility() {
             easing = LinearOutSlowInEasing
         )
     )
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(20.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+    ComposeScaffold(
+        title = "Animate Alpha",
+        onBackPress = onBackPress
     ) {
-
-        BoxContainer(
+        Column(
             modifier = Modifier
-                .alpha(alpha1)
-                .background(MaterialTheme.colorScheme.primary)
-                .clickable {
-                    isBox2Visible = !isBox2Visible
-                },
-            text = "Box 1"
-        )
+                .fillMaxSize()
+                .padding(it),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
 
-        BoxContainer(
-            modifier = Modifier
-                .alpha(alpha2)
-                .background(MaterialTheme.colorScheme.secondary)
-                .clickable {
-                    isBox1Visible = !isBox1Visible
-                },
-            text = "Box 2"
-        )
+            BoxContainer(
+                modifier = Modifier
+                    .alpha(alpha1)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable {
+                        isBox2Visible = !isBox2Visible
+                    },
+                text = "Box 1"
+            )
 
+            BoxContainer(
+                modifier = Modifier
+                    .alpha(alpha2)
+                    .background(MaterialTheme.colorScheme.secondary)
+                    .clickable {
+                        isBox1Visible = !isBox1Visible
+                    },
+                text = "Box 2"
+            )
+
+        }
     }
+
 }

@@ -32,9 +32,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import com.compose.animations.ComposeScaffold
 
 @Composable
-fun FadeSlideManual() {
+fun FadeSlideManual(onBackPress :()-> Unit) {
     val infiniteTransition = rememberInfiniteTransition(label = "infinite transition")
     val scale by infiniteTransition.animateFloat(
         initialValue = 1f,
@@ -57,40 +58,44 @@ fun FadeSlideManual() {
         animationSpec = InfiniteRepeatableSpec(tween(200), RepeatMode.Reverse)
     )
 
-
-    Box(
-        modifier = Modifier
-            .padding(50.dp)
-            .offset { offset }
-            .layout { measurable, constraints ->
-                val offsetValue = if (isLookingAhead) IntOffset(100, 500) else offset
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width + offsetValue.x, placeable.height + offsetValue.y) {
-                    placeable.placeRelative(offsetValue)
-                }
-            }
-            .size(150.dp)
-            .background(color = animateColor, RoundedCornerShape(50.dp))
-            .clickable {
-                visible = !visible
-            },
-        contentAlignment = Alignment.Center
+    ComposeScaffold(
+        title = "Animate Fade Slide Manual",
+        onBackPress = onBackPress
     ) {
+        Box(
+            modifier = Modifier
+                .padding(50.dp)
+                .offset { offset }
+                .layout { measurable, constraints ->
+                    val offsetValue = if (isLookingAhead) IntOffset(100, 500) else offset
+                    val placeable = measurable.measure(constraints)
+                    layout(placeable.width + offsetValue.x, placeable.height + offsetValue.y) {
+                        placeable.placeRelative(offsetValue)
+                    }
+                }
+                .size(150.dp)
+                .background(color = animateColor, RoundedCornerShape(50.dp))
+                .clickable {
+                    visible = !visible
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                "Hello",
+                color = Color.White,
+            )
+        }
+
         Text(
             "Hello",
-            color = Color.White,
+            color = Color.Black,
+            modifier = Modifier
+                .padding(top = 200.dp, start = 150.dp)
+                .graphicsLayer(
+                    scaleX = scale,
+                    scaleY = scale,
+                    transformOrigin = TransformOrigin.Center
+                )
         )
     }
-
-    Text(
-        "Hello",
-        color = Color.Black,
-        modifier = Modifier
-            .padding(top = 200.dp, start = 150.dp)
-            .graphicsLayer(
-                scaleX = scale,
-                scaleY = scale,
-                transformOrigin = TransformOrigin.Center
-            )
-    )
 }

@@ -20,9 +20,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.compose.animations.ComposeScaffold
 
 @Composable
-fun SequentialAnimationScreen() {
+fun SequentialAnimationScreen(onBackPress: () -> Unit) {
     val alphaAnimation = remember { Animatable(0f) }
     val xAnimation = remember { Animatable(0f) }
 
@@ -35,33 +36,37 @@ fun SequentialAnimationScreen() {
 
         // Step 2: Slide down
         xAnimation.animateTo(
-            targetValue = 100f,
+            targetValue = 200f,
             animationSpec = tween(durationMillis = 300, easing = FastOutSlowInEasing)
         )
 
         // Step 3: Quick bounce (optional)
         xAnimation.animateTo(
-            targetValue = 80f,
+            targetValue = 20f,
             animationSpec = tween(durationMillis = 200, easing = LinearEasing)
         )
     }
-
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+    ComposeScaffold(
+        title = "Animate Sequentially",
+        onBackPress = onBackPress
     ) {
         Box(
-            modifier = Modifier
-                .graphicsLayer {
-                    alpha = alphaAnimation.value // apply fade
-                    translationX = xAnimation.value // apply slide
-                }
-                .size(100.dp)
-                .clip(CircleShape)
-                .background(Color.Magenta),
+            modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            Text("Animated!", color = Color.White)
+            Box(
+                modifier = Modifier
+                    .graphicsLayer {
+                        alpha = alphaAnimation.value // apply fade
+                        translationX = xAnimation.value // apply slide
+                    }
+                    .size(100.dp)
+                    .clip(CircleShape)
+                    .background(Color.Magenta),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("Animated!", color = Color.White)
+            }
         }
     }
 }

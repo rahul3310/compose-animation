@@ -24,10 +24,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.compose.animations.ComposeScaffold
 import com.compose.animations.animationVisibiliy.BoxContainer
 
 @Composable
-fun AnimateBackgroundColor() {
+fun AnimateBackgroundColor(  onBackPress :()-> Unit) {
 
     var clicked by remember { mutableStateOf(0) }
     val color by animateColorAsState(
@@ -44,44 +45,49 @@ fun AnimateBackgroundColor() {
             stiffness = Spring.StiffnessLow
         )
     )
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    ComposeScaffold(
+        title = "Animate Color",
+        onBackPress = onBackPress
     ) {
-        BoxContainer(
-            text = "Color",
-            modifier = Modifier
-                .background(color)
-
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 24.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+        Column(
+            modifier = Modifier.fillMaxSize()
+                .padding(it),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Button(
-                onClick = {
-                    if (clicked > 0)
-                        clicked--
-                },
-                enabled = clicked != 0
-            ) {
-                Text("Prev")
-            }
+            BoxContainer(
+                text = "Color",
+                modifier = Modifier
+                    .background(color)
 
-            Button(
-                onClick = {
-                    if (clicked < 5)
-                        clicked++
-                },
-                enabled = clicked <= 4
+            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 24.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("Next")
+                Button(
+                    onClick = {
+                        if (clicked > 0)
+                            clicked--
+                    },
+                    enabled = clicked != 0
+                ) {
+                    Text("Prev")
+                }
+
+                Button(
+                    onClick = {
+                        if (clicked < 5)
+                            clicked++
+                    },
+                    enabled = clicked <= 4
+                ) {
+                    Text("Next")
+                }
             }
         }
     }

@@ -9,4 +9,6 @@ sealed class Screen {
     data object AnimationAlpha : Screen()
     data object FadeSlideManual : Screen()
     data object SequentialAnimation : Screen()
+    data object AnimateAsFloat : Screen()
+    data object MultipleStateAnimation : Screen()
 }
